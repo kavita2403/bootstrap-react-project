@@ -1,0 +1,186 @@
+/* navbar.css — sticky site navigation */
+
+.dream-navbar {
+  position: sticky;
+  top: 0;
+  z-index: 1050;
+  padding: 1.4rem 0;
+  background: transparent;
+  transition: background-color var(--transition-base), padding var(--transition-base), box-shadow var(--transition-base);
+}
+
+.dream-navbar--scrolled {
+  padding: 0.85rem 0;
+  background: color-mix(in srgb, var(--surface) 85%, transparent);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  box-shadow: 0 10px 30px -20px rgba(33, 29, 26, 0.4);
+}
+
+.dream-navbar__brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+.dream-navbar__brand-mark {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 1px solid var(--brass);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-display);
+  font-size: 0.78rem;
+  letter-spacing: 0.03em;
+  color: var(--brass);
+}
+
+.dream-navbar__brand-text {
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  font-weight: 500;
+  color: var(--text-primary);
+  letter-spacing: 0.01em;
+}
+
+.dream-navbar__utility {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  order: 3;
+}
+
+@media (min-width: 992px) {
+  .dream-navbar__utility {
+    order: 2;
+  }
+  .dream-navbar .navbar-collapse {
+    order: 1;
+  }
+}
+
+.dream-navbar__favorites {
+  display: inline-flex !important;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.dream-navbar__favorites-badge {
+  background: var(--brass) !important;
+  color: var(--white) !important;
+  font-size: 0.68rem;
+  font-weight: 700;
+  min-width: 18px;
+  padding: 0.28em 0.5em;
+}
+
+/* Body text color adapts: home page hero sits on a dark image, so before
+   scrolling the nav text needs to read light. After scrolling the pill
+   background is light, so text goes dark. We key off body background via
+   a data attribute set on <body> in App.jsx for pages without a dark hero. */
+.dream-navbar .nav-link {
+  color: var(--linen);
+  font-weight: 600;
+  font-size: 0.88rem;
+  padding: 0.55rem 1rem !important;
+  transition: color var(--transition-base), opacity var(--transition-base);
+}
+
+.dream-navbar--scrolled .nav-link {
+  color: var(--text-primary);
+}
+
+.dream-navbar .nav-link:hover,
+.dream-navbar .nav-link.active {
+  color: var(--brass-light);
+}
+
+.dream-navbar--scrolled .nav-link:hover,
+.dream-navbar--scrolled .nav-link.active {
+  color: var(--brass);
+}
+
+.dream-navbar__cta {
+  border: 1px solid rgba(246, 241, 231, 0.5);
+  border-radius: 100px;
+  padding: 0.5rem 1.3rem !important;
+}
+
+.dream-navbar--scrolled .dream-navbar__cta {
+  border-color: var(--border-soft-strong);
+}
+
+.dream-navbar__dropdown {
+  border: none;
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-card);
+  padding: 0.5rem;
+  margin-top: 0.75rem;
+}
+
+.dream-navbar__dropdown .dropdown-item {
+  border-radius: 6px;
+  padding: 0.55rem 0.9rem;
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--text-primary);
+}
+
+.dream-navbar__dropdown .dropdown-item:hover,
+.dream-navbar__dropdown .dropdown-item.active {
+  background: var(--surface-deep);
+  color: var(--brass);
+}
+
+/* Custom toggler (three bars) replacing the default Bootstrap icon so it
+   matches the brass/ink palette without extra assets. */
+.dream-navbar__toggler {
+  border: none;
+  padding: 0.4rem;
+  display: inline-flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.dream-navbar__toggler:focus {
+  box-shadow: none;
+}
+
+.dream-navbar__toggler-bar {
+  width: 24px;
+  height: 2px;
+  background: var(--linen);
+  display: block;
+  transition: background var(--transition-base);
+}
+
+.dream-navbar--scrolled .dream-navbar__toggler-bar {
+  background: var(--text-primary);
+}
+
+@media (max-width: 991.98px) {
+  .dream-navbar .navbar-collapse {
+    background: var(--surface);
+    margin-top: 1rem;
+    padding: 1rem 1.25rem;
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-card);
+  }
+
+  .dream-navbar .nav-link,
+  .dream-navbar--scrolled .nav-link {
+    color: var(--text-primary);
+  }
+
+  .dream-navbar__toggler-bar {
+    background: var(--text-primary);
+  }
+
+  .dream-navbar__cta {
+    border-color: var(--border-soft-strong);
+    display: inline-block;
+    margin-top: 0.4rem;
+  }
+}

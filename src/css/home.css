@@ -1,0 +1,162 @@
+/* home.css — sections unique to the Home page: signature carousel,
+   quick-link strip, FAQ accordion and closing CTA banner. */
+
+/* ---- Signature carousel --------------------------------------------------*/
+.signature-carousel__slide {
+  height: 60vh;
+  min-height: 420px;
+  background-size: cover;
+  background-position: center;
+  border-radius: var(--radius-lg);
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  overflow: hidden;
+}
+
+.signature-carousel__slide::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(33, 29, 26, 0) 50%, rgba(33, 29, 26, 0.8) 100%);
+}
+
+.signature-carousel__caption {
+  position: relative;
+  z-index: 2;
+  color: var(--white);
+  padding: 2.2rem;
+  max-width: 480px;
+}
+
+.signature-carousel__caption h3 {
+  font-size: 1.6rem;
+  color: var(--white);
+}
+
+.signature-carousel__caption p {
+  font-size: 0.92rem;
+  margin-top: 0.5rem;
+  color: rgba(246, 241, 231, 0.85);
+}
+
+.signature-carousel .carousel-control-prev,
+.signature-carousel .carousel-control-next {
+  width: 4rem;
+}
+
+.signature-carousel__indicators {
+  position: absolute;
+  bottom: 1.4rem;
+  right: 1.5rem;
+  left: auto;
+  justify-content: flex-end;
+  margin: 0;
+}
+
+.signature-carousel__indicators button {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: rgba(255, 255, 255, 0.5);
+  border: none;
+  opacity: 1;
+}
+
+.signature-carousel__indicators button.active {
+  background-color: var(--brass-light);
+  width: 22px;
+  border-radius: 100px;
+  transition: width var(--transition-base);
+}
+
+/* ---- Quick-link strip ---------------------------------------------------*/
+.home-quicklink {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  padding: 1.6rem;
+  border-radius: var(--radius-md);
+  background: var(--surface-card);
+  border: 1px solid var(--border-soft);
+  height: 100%;
+  transition: transform var(--transition-base), box-shadow var(--transition-base);
+}
+
+.home-quicklink:hover {
+  transform: translateY(-6px);
+  box-shadow: var(--shadow-card);
+}
+
+.home-quicklink__badge {
+  align-self: flex-start;
+  background: var(--surface-deep) !important;
+  color: var(--brass) !important;
+  font-weight: 600;
+  font-size: 0.68rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  padding: 0.4em 0.7em;
+}
+
+.home-quicklink__label {
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+}
+
+.home-quicklink__arrow {
+  color: var(--brass);
+  font-weight: 700;
+  margin-top: auto;
+}
+
+/* ---- FAQ accordion --------------------------------------------------------*/
+.home-faq .accordion-item {
+  border: none;
+  border-bottom: 1px solid var(--border-soft-strong);
+  background: transparent;
+}
+
+.home-faq .accordion-button {
+  background: transparent;
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  color: var(--ink);
+  padding: 1.3rem 0;
+  box-shadow: none;
+}
+
+.home-faq .accordion-button:not(.collapsed) {
+  color: var(--brass);
+}
+
+.home-faq .accordion-button::after {
+  filter: sepia(1) saturate(3) hue-rotate(-10deg);
+}
+
+.home-faq .accordion-body {
+  padding: 0 0 1.5rem;
+  color: var(--stone);
+  font-size: 0.92rem;
+}
+
+/* ---- Closing CTA ----------------------------------------------------------*/
+.home-cta__title {
+  color: var(--white);
+  margin-top: 0.9rem;
+}
+
+.home-cta__actions {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-top: 2rem;
+}
+
+@media (max-width: 767.98px) {
+  .signature-carousel__slide {
+    height: 46vh;
+    min-height: 320px;
+  }
+}

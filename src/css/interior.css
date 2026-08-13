@@ -1,0 +1,7 @@
+/* interior.css — Interior page grid. RoomCard styling itself lives in
+   rooms.css; this file only holds tweaks specific to this page's layout. */
+
+.interior-note {
+  color: var(--stone);
+  font-size: 0.9rem;
+}

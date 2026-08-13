@@ -1,0 +1,48 @@
+/* toast.css — favorites confirmation toast */
+
+.mdh-toast-container {
+  z-index: 1080;
+}
+
+.mdh-toast {
+  background: var(--ink);
+  color: var(--linen);
+  border: none;
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-soft);
+  min-width: 260px;
+}
+
+.mdh-toast .toast-body {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-size: 0.88rem;
+  font-weight: 500;
+  padding: 0.9rem 1rem;
+}
+
+.mdh-toast__icon {
+  color: var(--brass-light);
+  font-size: 1rem;
+}
+
+.mdh-toast__close {
+  margin-left: auto;
+  opacity: 0.7;
+}
+
+@keyframes toastSlideIn {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.mdh-toast {
+  animation: toastSlideIn 0.35s cubic-bezier(0.22, 1, 0.36, 1) both;
+}

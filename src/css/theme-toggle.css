@@ -1,0 +1,39 @@
+/* theme-toggle.css */
+
+.theme-toggle {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 1px solid rgba(246, 241, 231, 0.5);
+  background: transparent;
+  color: var(--linen);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all var(--transition-base);
+  flex-shrink: 0;
+}
+
+.theme-toggle:hover {
+  border-color: var(--brass-light);
+  color: var(--brass-light);
+  transform: rotate(12deg);
+}
+
+.dream-navbar--scrolled .theme-toggle {
+  border-color: var(--border-soft-strong);
+  color: var(--text-primary);
+}
+
+.dream-navbar--scrolled .theme-toggle:hover {
+  border-color: var(--brass);
+  color: var(--brass);
+}
+
+@media (max-width: 991.98px) {
+  .theme-toggle {
+    border-color: var(--border-soft-strong);
+    color: var(--text-primary);
+  }
+}

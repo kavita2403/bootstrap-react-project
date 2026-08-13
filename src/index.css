@@ -1,0 +1,403 @@
+/* ==========================================================================
+   index.css — global design tokens, typography, resets, and small utility
+   classes shared across the whole site. Section-specific rules live in
+   src/css/*.css and are imported by the page/component that needs them.
+   ========================================================================== */
+
+:root {
+  /* ---- Color tokens ------------------------------------------------------
+     Rebranded from the earlier ink/brass/sage combo (too close to the
+     generic "AI luxury template" look) to a warmer charcoal + terracotta +
+     deep teal palette — variable NAMES are kept as-is so every component's
+     CSS below picks up the new colors automatically. ------------------- */
+  --ink: #211d1a;          /* always-dark brand color (footer, banners, hero scrim) */
+  --ink-soft: #3a332c;     /* secondary dark surface (cards on dark bg) */
+  --linen: #f6f1e7;        /* always-light brand color */
+  --linen-deep: #ece1cd;   /* slightly deeper light surface, for contrast */
+  --white: #ffffff;
+  --sage: #2f4f4a;         /* deep teal — nature / garden accent */
+  --sage-dark: #1f3733;
+  --brass: #c1512f;        /* burnt terracotta — signature / luxury accent */
+  --brass-light: #dd7b52;
+  --stone: #948a7c;        /* muted secondary text (light theme) */
+
+  /* ---- Theme-aware semantic tokens --------------------------------------
+     These are what most components should actually use for page content
+     (body copy, cards, form fields) so the whole site can flip to dark
+     mode via [data-bs-theme="dark"] below. Deliberately-dark bands like the
+     footer, page headers and hero overlay use --ink/--linen directly above,
+     since those stay dark regardless of theme. ------------------------- */
+  --surface: var(--linen);
+  --surface-deep: var(--linen-deep);
+  --surface-card: var(--white);
+  --text-primary: var(--ink);
+  --text-muted: var(--stone);
+  --border-soft: rgba(33, 29, 26, 0.08);
+  --border-soft-strong: rgba(33, 29, 26, 0.15);
+
+  /* ---- Typography -------------------------------------------------------*/
+  --font-display: "Fraunces", "Georgia", serif;
+  --font-body: "Manrope", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+
+  /* ---- Layout ------------------------------------------------------------*/
+  --container-max: 1320px;
+  --radius-md: 10px;
+  --radius-lg: 20px;
+  --shadow-soft: 0 20px 60px -25px rgba(33, 29, 26, 0.35);
+  --shadow-card: 0 12px 30px -15px rgba(33, 29, 26, 0.25);
+  --transition-base: 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* ---- Dark mode ------------------------------------------------------------
+   Toggled by ThemeToggle.jsx, which sets data-bs-theme="dark" on <html> and
+   remembers the choice in localStorage. Only the semantic tokens flip —
+   the brand's permanently-dark bands (footer, page headers, hero) already
+   look right in both modes and are left alone. */
+[data-bs-theme="dark"] {
+  --surface: #1c1815;
+  --surface-deep: #241f1a;
+  --surface-card: #262019;
+  --text-primary: #f3ece1;
+  --text-muted: #b4a998;
+  --border-soft: rgba(243, 236, 225, 0.1);
+  --border-soft-strong: rgba(243, 236, 225, 0.18);
+  --shadow-card: 0 12px 30px -15px rgba(0, 0, 0, 0.55);
+  --shadow-soft: 0 20px 60px -25px rgba(0, 0, 0, 0.65);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  color: var(--text-primary);
+  background-color: var(--surface);
+  font-family: var(--font-body);
+  font-size: 1rem;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+  transition: background-color var(--transition-base), color var(--transition-base);
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-display);
+  font-weight: 500;
+  color: var(--text-primary);
+  margin: 0;
+  letter-spacing: -0.01em;
+}
+
+p {
+  margin: 0;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+button {
+  font-family: var(--font-body);
+}
+
+/* Visible keyboard focus everywhere — accessibility floor */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid var(--brass);
+  outline-offset: 3px;
+}
+
+/* Respect reduced-motion preference */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  * {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ---- Custom scrollbar (webkit) ----------------------------------------- */
+::-webkit-scrollbar {
+  width: 10px;
+}
+::-webkit-scrollbar-track {
+  background: var(--surface);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--text-muted);
+  border-radius: 10px;
+  border: 2px solid var(--surface);
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--brass);
+}
+
+/* ---- Shared utility classes --------------------------------------------- */
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-family: var(--font-body);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--brass);
+}
+
+.eyebrow::before {
+  content: "";
+  width: 28px;
+  height: 1px;
+  background: var(--brass);
+  display: inline-block;
+}
+
+.section {
+  padding: 6rem 0;
+}
+
+.section--tight {
+  padding: 4rem 0;
+}
+
+.section-heading {
+  font-size: clamp(2rem, 3.2vw, 2.75rem);
+  line-height: 1.15;
+  margin-top: 0.9rem;
+}
+
+.section-lede {
+  color: var(--text-muted);
+  font-size: 1.05rem;
+  max-width: 640px;
+  margin-top: 1rem;
+}
+
+.btn-brass {
+  background: var(--brass);
+  border: 1px solid var(--brass);
+  color: var(--white);
+  padding: 0.85rem 1.9rem;
+  border-radius: 100px;
+  font-weight: 600;
+  font-size: 0.9rem;
+  letter-spacing: 0.01em;
+  transition: background var(--transition-base), transform var(--transition-base), box-shadow var(--transition-base);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.btn-brass:hover {
+  background: var(--brass-light);
+  border-color: var(--brass-light);
+  color: var(--white);
+  transform: translateY(-2px);
+  box-shadow: 0 14px 28px -12px rgba(166, 124, 66, 0.55);
+}
+
+.btn-outline-ink {
+  background: transparent;
+  border: 1px solid var(--border-soft-strong);
+  color: var(--text-primary);
+  padding: 0.85rem 1.9rem;
+  border-radius: 100px;
+  font-weight: 600;
+  font-size: 0.9rem;
+  transition: all var(--transition-base);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.btn-outline-ink:hover {
+  background: var(--text-primary);
+  border-color: var(--text-primary);
+  color: var(--surface);
+  transform: translateY(-2px);
+}
+
+.btn-outline-light {
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.55);
+  color: var(--white);
+  padding: 0.85rem 1.9rem;
+  border-radius: 100px;
+  font-weight: 600;
+  font-size: 0.9rem;
+  transition: all var(--transition-base);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.btn-outline-light:hover {
+  background: var(--white);
+  color: var(--ink);
+  transform: translateY(-2px);
+}
+
+/* Signature device: thin brass corner brackets, echoing an architect's
+   blueprint annotation. Used consistently on framed media across the site
+   (hero, about, room pages, gallery) so it reads as this site's mark. */
+.blueprint-frame {
+  position: relative;
+  padding: 14px;
+}
+
+.blueprint-frame::before,
+.blueprint-frame::after,
+.blueprint-frame > .bp-corner-tl,
+.blueprint-frame > .bp-corner-br {
+  content: "";
+  position: absolute;
+  width: 30px;
+  height: 30px;
+  border-color: var(--brass);
+  border-style: solid;
+  border-width: 0;
+}
+
+.blueprint-frame::before {
+  top: 0;
+  left: 0;
+  border-top-width: 2px;
+  border-left-width: 2px;
+}
+
+.blueprint-frame::after {
+  bottom: 0;
+  right: 0;
+  border-bottom-width: 2px;
+  border-right-width: 2px;
+}
+
+.blueprint-media {
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow-soft);
+}
+
+.blueprint-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Fade/rise-in used sparingly on hero and section headers only (CSS keyframes only) */
+@keyframes riseIn {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-rise {
+  animation: riseIn 0.8s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-rise-delay-1 {
+  animation: riseIn 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.15s both;
+}
+
+.animate-rise-delay-2 {
+  animation: riseIn 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.3s both;
+}
+
+/* Glassmorphism utility, used sparingly (navbar-on-scroll, hero stat chip) */
+.glass {
+  background: rgba(246, 241, 231, 0.7);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(255, 255, 255, 0.4);
+}
+
+.glass-dark {
+  background: rgba(33, 29, 26, 0.55);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.text-sage {
+  color: var(--sage);
+}
+
+.text-stone {
+  color: var(--text-muted);
+}
+
+.bg-linen-deep {
+  background-color: var(--surface-deep);
+}
+
+.bg-ink {
+  background-color: var(--ink);
+  color: var(--white);
+}
+
+/* ---- Shared inner-page header (Exterior, Interior, Budget, Gallery,
+   Contact all open with this same compact banner). ---------------------- */
+.page-header {
+  background: var(--ink);
+  color: var(--white);
+  padding: 7.5rem 0 3.5rem;
+  margin-top: -96px;
+}
+
+.page-header__breadcrumb {
+  margin-bottom: 1.5rem;
+}
+
+.page-header__breadcrumb .breadcrumb-item a {
+  color: rgba(246, 241, 231, 0.65);
+}
+
+.page-header__breadcrumb .breadcrumb-item.active {
+  color: var(--brass-light);
+}
+
+.page-header__breadcrumb .breadcrumb-item + .breadcrumb-item::before {
+  color: rgba(246, 241, 231, 0.4);
+}
+
+.page-header__title {
+  font-size: clamp(2.2rem, 4.4vw, 3.2rem);
+  color: var(--white);
+  margin-top: 0.6rem;
+  max-width: 720px;
+}
+
+.page-header .section-lede {
+  color: rgba(246, 241, 231, 0.72);
+  margin-top: 1rem;
+}
+
+@media (max-width: 575.98px) {
+  .page-header {
+    padding: 6.5rem 0 2.75rem;
+    margin-top: -84px;
+  }
+}

@@ -1,0 +1,69 @@
+/* footer.css */
+
+.dream-footer {
+  background: var(--ink);
+  color: rgba(246, 241, 231, 0.75);
+  padding: 5rem 0 2rem;
+}
+
+.dream-footer__brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  color: var(--linen);
+  margin-bottom: 1.2rem;
+}
+
+.dream-footer__brand-mark {
+  border-color: var(--brass-light);
+  color: var(--brass-light);
+}
+
+.dream-footer__blurb {
+  font-size: 0.92rem;
+  line-height: 1.7;
+  max-width: 34ch;
+}
+
+.dream-footer__heading {
+  font-family: var(--font-body);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--brass-light);
+  margin-bottom: 1.2rem;
+}
+
+.dream-footer__list li {
+  margin-bottom: 0.65rem;
+  font-size: 0.92rem;
+}
+
+.dream-footer__list a {
+  transition: color var(--transition-base);
+}
+
+.dream-footer__list a:hover {
+  color: var(--brass-light);
+}
+
+.dream-footer__address {
+  color: rgba(246, 241, 231, 0.6);
+}
+
+.dream-footer__rule {
+  border-color: rgba(246, 241, 231, 0.15);
+  margin: 3rem 0 1.5rem;
+}
+
+.dream-footer__bottom {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.5rem;
+  font-size: 0.82rem;
+  color: rgba(246, 241, 231, 0.55);
+}

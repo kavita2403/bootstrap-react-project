@@ -1,0 +1,123 @@
+/* gallery.css — Gallery page grid, hover-zoom cards and lightbox modal */
+
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.1rem;
+}
+
+.gallery-card {
+  position: relative;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  aspect-ratio: 1 / 1;
+}
+
+.gallery-card__trigger {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  background: none;
+  display: block;
+}
+
+.gallery-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.gallery-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: linear-gradient(180deg, rgba(33, 29, 26, 0) 55%, rgba(33, 29, 26, 0.75) 100%);
+  opacity: 0;
+  transition: opacity var(--transition-base);
+}
+
+.gallery-card:hover img {
+  transform: scale(1.12);
+}
+
+.gallery-card:hover::after {
+  opacity: 1;
+}
+
+.gallery-card__caption {
+  position: absolute;
+  left: 1rem;
+  bottom: 1rem;
+  z-index: 2;
+  color: var(--white);
+  font-size: 0.85rem;
+  font-weight: 600;
+  opacity: 0;
+  transform: translateY(8px);
+  transition: opacity var(--transition-base), transform var(--transition-base);
+}
+
+.gallery-card:hover .gallery-card__caption {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.gallery-modal .modal-content {
+  background: var(--ink);
+  border: none;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+}
+
+.gallery-modal .btn-close {
+  filter: invert(1);
+  opacity: 0.8;
+}
+
+.gallery-modal .modal-title {
+  color: var(--linen);
+  font-size: 1.1rem;
+}
+
+.gallery-modal img {
+  width: 100%;
+  display: block;
+}
+
+.gallery-pagination .page-link {
+  border: none;
+  background: transparent;
+  color: var(--ink);
+  font-weight: 600;
+  margin: 0 0.2rem;
+  border-radius: 100px;
+  min-width: 40px;
+  text-align: center;
+}
+
+.gallery-pagination .page-item.active .page-link {
+  background: var(--brass);
+  color: var(--white);
+}
+
+.gallery-pagination .page-item.disabled .page-link {
+  color: var(--stone);
+}
+
+@media (max-width: 767.98px) {
+  .gallery-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 480px) {
+  .gallery-grid {
+    grid-template-columns: 1fr;
+  }
+}

@@ -1,0 +1,84 @@
+/* responsive.css — cross-cutting responsive rules that apply across many
+   components/pages, rather than to one section only. Section-specific
+   breakpoints live alongside their own styles (e.g. hero.css, gallery.css). */
+
+/* Tighten section rhythm as the viewport narrows */
+@media (max-width: 991.98px) {
+  .section {
+    padding: 4.5rem 0;
+  }
+  .section--tight {
+    padding: 3.25rem 0;
+  }
+}
+
+@media (max-width: 575.98px) {
+  .section {
+    padding: 3.5rem 0;
+  }
+  .section--tight {
+    padding: 2.5rem 0;
+  }
+  .container {
+    padding-left: 1.25rem;
+    padding-right: 1.25rem;
+  }
+}
+
+/* Room detail pages: stack the feature list under the description sooner
+   than the default Bootstrap breakpoint so the list doesn't feel cramped. */
+@media (max-width: 991.98px) {
+  .room-detail-body .row {
+    row-gap: 2.5rem;
+  }
+}
+
+/* Budget table: allow horizontal scroll instead of squeezing columns */
+@media (max-width: 575.98px) {
+  .budget-progress {
+    min-width: 110px;
+  }
+  .budget-table thead th,
+  .budget-table tbody td {
+    padding: 0.85rem;
+    font-size: 0.85rem;
+  }
+}
+
+/* Contact info card sits above the form on small screens; give it a touch
+   more breathing room since column order flips in the markup's flow. */
+@media (max-width: 991.98px) {
+  .contact-info-card {
+    padding: 2rem;
+  }
+}
+
+/* Footer columns center-align nicely on very small screens */
+@media (max-width: 575.98px) {
+  .dream-footer {
+    text-align: left;
+    padding: 4rem 0 1.5rem;
+  }
+  .dream-footer__bottom {
+    flex-direction: column;
+    text-align: left;
+  }
+}
+
+/* Prevent the eyebrow label's leading rule from wrapping awkwardly next to
+   short headings on narrow phones */
+@media (max-width: 400px) {
+  .eyebrow {
+    font-size: 0.66rem;
+    letter-spacing: 0.18em;
+  }
+}
+
+/* Route-level loading state shown briefly while a lazy page chunk loads */
+.route-fallback {
+  min-height: 60vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--brass);
+}

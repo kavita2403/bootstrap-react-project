@@ -1,0 +1,100 @@
+/* budget.css — Budget table, progress bars and accordion */
+
+.budget-table-wrap {
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  box-shadow: var(--shadow-card);
+}
+
+.budget-table {
+  margin-bottom: 0;
+  background: var(--surface-card);
+  color: var(--text-primary);
+}
+
+.budget-table thead th {
+  background: var(--ink);
+  color: var(--linen);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  border: none;
+  padding: 1rem 1.25rem;
+}
+
+.budget-table tbody td {
+  padding: 1.1rem 1.25rem;
+  font-size: 0.92rem;
+  border-color: var(--border-soft);
+}
+
+.budget-progress {
+  height: 20px;
+  background: var(--surface-deep);
+  border-radius: 100px;
+  min-width: 140px;
+}
+
+.progress-bar {
+  font-size: 0.68rem;
+  font-weight: 700;
+}
+
+.budget-bar--brass {
+  background-color: var(--brass);
+}
+
+.budget-bar--sage {
+  background-color: var(--sage);
+}
+
+.budget-bar--ink {
+  background-color: var(--ink-soft);
+}
+
+.budget-table__total th,
+.budget-table__total td {
+  background: var(--surface-deep);
+  font-weight: 700;
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+}
+
+.budget-accordion-heading {
+  font-size: 1.5rem;
+  margin-top: 0.6rem;
+}
+
+.budget-accordion .accordion-item {
+  border: 1px solid var(--border-soft-strong);
+  border-radius: var(--radius-md) !important;
+  overflow: hidden;
+  margin-bottom: 0.75rem;
+}
+
+.budget-accordion .accordion-button {
+  font-weight: 600;
+  font-size: 0.95rem;
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  box-shadow: none;
+}
+
+.budget-accordion .accordion-button:not(.collapsed) {
+  background: var(--surface-deep);
+  color: var(--brass);
+}
+
+.budget-accordion__badge {
+  background: var(--sage) !important;
+  font-weight: 600;
+  margin-left: auto;
+  margin-right: 0.75rem;
+}
+
+.budget-accordion .accordion-body {
+  font-size: 0.88rem;
+  color: var(--text-muted);
+}

@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Replace https://www.mydreamhome.example with your real deployed domain
+     before shipping — sitemap URLs must be absolute. -->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://www.mydreamhome.example/</loc></url>
+  <url><loc>https://www.mydreamhome.example/about</loc></url>
+  <url><loc>https://www.mydreamhome.example/exterior</loc></url>
+  <url><loc>https://www.mydreamhome.example/interior</loc></url>
+  <url><loc>https://www.mydreamhome.example/rooms/living-room</loc></url>
+  <url><loc>https://www.mydreamhome.example/rooms/kitchen</loc></url>
+  <url><loc>https://www.mydreamhome.example/rooms/bedroom</loc></url>
+  <url><loc>https://www.mydreamhome.example/rooms/bathroom</loc></url>
+  <url><loc>https://www.mydreamhome.example/rooms/garden</loc></url>
+  <url><loc>https://www.mydreamhome.example/rooms/parking</loc></url>
+  <url><loc>https://www.mydreamhome.example/budget</loc></url>
+  <url><loc>https://www.mydreamhome.example/gallery</loc></url>
+  <url><loc>https://www.mydreamhome.example/contact</loc></url>
+</urlset>

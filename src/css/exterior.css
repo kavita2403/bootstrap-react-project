@@ -1,0 +1,52 @@
+/* exterior.css — category filter (Bootstrap Button Group) + style detail modal */
+
+.exterior-filter {
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+.exterior-filter .btn {
+  border-radius: 100px !important;
+  font-size: 0.85rem;
+  font-weight: 600;
+  padding: 0.55rem 1.3rem;
+}
+
+.btn-brass-solid {
+  background: var(--brass);
+  border: 1px solid var(--brass);
+  color: var(--white);
+}
+
+.btn-outline-ink-flat {
+  background: transparent;
+  border: 1px solid rgba(33, 29, 26, 0.2);
+  color: var(--ink);
+}
+
+.btn-outline-ink-flat:hover {
+  border-color: var(--brass);
+  color: var(--brass);
+}
+
+.exterior-modal .modal-content {
+  border: none;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+}
+
+.exterior-modal__image {
+  width: 100%;
+  max-height: 360px;
+  object-fit: cover;
+}
+
+.exterior-modal__badge {
+  background: var(--sage) !important;
+  font-weight: 600;
+  padding: 0.4em 0.8em;
+}
+
+.exterior-modal .modal-body h3 {
+  font-size: 1.5rem;
+}
