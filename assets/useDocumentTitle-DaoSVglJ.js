@@ -1,1 +1,0 @@
-import{a as e,i as t}from"./index-wisAl8DL.js";var n=e(t(),1);function r(e){(0,n.useEffect)(()=>{let t=document.title;return document.title=e?`${e} | My Dream Home`:`My Dream Home`,()=>{document.title=t}},[e])}export{r as t};
